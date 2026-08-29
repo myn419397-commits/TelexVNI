@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện Gõ Tiếng Việt - Lớp 4</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background: linear-gradient(135deg, #74b9ff, #dfe6e9);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 35px 40px;
+            border-radius: 25px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+            width: 680px;
+            text-align: center;
+        }
+        h1 {
+            color: #d63031;
+            font-size: 34px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .mode-selector {
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #2d3436;
+        }
+        .mode-btn {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #dfe6e9;
+            border: none;
+            padding: 10px 22px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 0 8px;
+            transition: 0.2s;
+            color: #2d3436;
+        }
+        .mode-btn.active {
+            background-color: #0984e3;
+            color: white;
+        }
+        .word-display {
+            font-size: 52px;
+            font-weight: bold;
+            color: #0984e3;
+            margin: 20px 0;
+            background: #dfe6e9;
+            padding: 18px;
+            border-radius: 15px;
+            letter-spacing: 2px;
+        }
+        input[type="text"] {
+            font-family: 'Times New Roman', Times, serif;
+            width: 90%;
+            padding: 15px;
+            font-size: 26px;
+            border: 3px solid #b2bec3;
+            border-radius: 15px;
+            text-align: center;
+            outline: none;
+            margin-bottom: 18px;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        input[type="text"]:focus {
+            border-color: #0984e3;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .action-btn {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #00b894;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 22px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .action-btn:hover {
+            background-color: #00cec9;
+        }
+        .score-board {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #2d3436;
+            display: flex;
+            justify-content: space-around;
+            background: #f1f2f6;
+            padding: 12px;
+            border-radius: 12px;
+        }
+        .timer-text {
+            color: #d63031;
+        }
+        .correct-count-text {
+            color: #00b894;
+        }
+        .incorrect-count-text {
+            color: #d63031;
+        }
+        .feedback {
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            min-height: 55px;
+            line-height: 1.5;
+            background: #f1f2f6;
+            padding: 12px;
+            border-radius: 12px;
+            color: #636e72;
+        }
+
+        /* Modal tổng kết khi hết giờ */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: white;
+            padding: 30px 40px;
+            border-radius: 25px;
+            width: 600px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        .modal-content h2 {
+            color: #d63031;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+        .modal-stats {
+            font-size: 20px;
+            margin: 10px 0;
+            color: #2d3436;
+            display: flex;
+            justify-content: space-around;
+        }
+        .history-container {
+            max-height: 220px;
+            overflow-y: auto;
+            border: 2px solid #dfe6e9;
+            border-radius: 12px;
+            padding: 10px;
+            margin: 15px 0;
+            text-align: left;
+            font-size: 19px;
+        }
+        .history-item {
+            padding: 6px 10px;
+            border-bottom: 1px solid #f1f2f6;
+            display: flex;
+            justify-content: space-between;
+        }
+        .history-item:last-child {
+            border-bottom: none;
+        }
+        .restart-btn {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #0984e3;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+        .restart-btn:hover {
+            background-color: #74b9ff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Luyện Gõ Tiếng Việt - Lớp 4</h1>
+        
+        <div class="mode-selector">
+            Chọn kiểu gõ: 
+            <button class="mode-btn active" id="btnTelex" onclick="setMode('telex')">TELEX</button>
+            <button class="mode-btn" id="btnVni" onclick="setMode('vni')">VNI</button>
+        </div>
+
+        <div class="word-display" id="targetWord">Đang tải...</div>
+
+        <input type="text" id="userInput" placeholder="Gõ phím vào đây..." autocomplete="off" autofocus oninput="checkTimerStart()">
+        <br>
+        
+        <div class="btn-group">
+            <button class="action-btn" id="checkBtn" onclick="checkAnswer()">Kiểm tra</button>
+        </div>
+
+        <div class="feedback" id="feedback">Hãy gõ từ ở trên và bấm Kiểm tra nhé!</div>
+
+        <div class="score-board">
+            <div>⏱️ Thời gian: <span id="timer" class="timer-text">03:00</span></div>
+            <div>✅ Đúng: <span id="correctCount" class="correct-count-text">0</span></div>
+            <div>❌ Sai: <span id="incorrectCount" class="incorrect-count-text">0</span></div>
+        </div>
+    </div>
+
+    <!-- Bảng tổng kết khi hết giờ -->
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <h2>KẾT QUẢ LUYỆN TẬP</h2>
+            <div class="modal-stats">
+                <div>✅ Đúng: <span id="modalCorrect" style="color: #00b894; font-weight: bold;">0</span></div>
+                <div>❌ Sai: <span id="modalIncorrect" style="color: #d63031; font-weight: bold;">0</span></div>
+            </div>
+            
+            <div style="font-size: 19px; font-weight: bold; margin-top: 10px; color: #2d3436; text-align: left;">Chi tiết các từ đã đánh:</div>
+            <div class="history-container" id="modalHistory">
+                <!-- Danh sách chi tiết các từ sẽ được thêm vào đây bằng JavaScript -->
+            </div>
+
+            <button class="restart-btn" onclick="resetGame()">Luyện tập lại</button>
+        </div>
+    </div>
+
+    <script>
+        const wordList = [
+            "gia đình", "bố mẹ", "ông bà", "anh chị", "em nhỏ",
+            "thân thiện", "lễ phép", "kính trọng", "hiếu thảo", "tốt bụng",
+            "nhường nhịn", "quan tâm", "giúp bạn", "học tập", "rèn luyện",
+            "cố gắng", "tiến bộ", "chăm ngoan", "học giỏi", "tự tin",
+            "trung thực", "dũng khí", "kiên trì", "sáng tạo", "thông minh",
+            "vui tươi", "hạnh phúc", "ấm áp", "yên bình", "tươi đẹp",
+            "bông hoa", "cánh đồng", "dòng sông", "ngọn núi", "bầu trời",
+            "mặt trời", "ánh nắng", "cây xanh", "hoa lá", "chim chóc",
+            "mưa rào", "gió mát", "biển xanh", "rừng cây", "đồng quê",
+            "đất nước", "Việt Nam", "quê nhà", "làng quê", "Tổ quốc",
+            "cảnh đẹp", "non sông", "quê hương", "hòa bình",
+            "bạn thân", "bạn tốt", "thầy giáo", "cô giáo", "mái trường",
+            "lớp học", "bài học", "bài tập", "đọc sách", "viết chữ",
+            "giữ gìn", "bảo vệ", "tiết kiệm", "vệ sinh", "sạch sẽ",
+            "ngăn nắp", "gọn gàng", "trật tự", "an toàn", "kỷ luật",
+            "đoàn kết", "yêu thương", "chia sẻ", "đồng cảm", "hợp tác",
+            "lắng nghe", "xin lỗi", "cảm ơn", "vâng lời"
+        ];
+
+        let currentMode = 'telex';
+        let currentWordIndex = 0;
+        let correctWords = 0;
+        let incorrectWords = 0;
+        let historyLog = [];
+        
+        let timeLeft = 180;
+        let timerInterval = null;
+        let isTimerStarted = false;
+
+        const targetWordEl = document.getElementById("targetWord");
+        const userInputEl = document.getElementById("userInput");
+        const feedbackEl = document.getElementById("feedback");
+        const timerEl = document.getElementById("timer");
+        const correctCountEl = document.getElementById("correctCount");
+        const incorrectCountEl = document.getElementById("incorrectCount");
+        const checkBtnEl = document.getElementById("checkBtn");
+        const resultModalEl = document.getElementById("resultModal");
+        const modalCorrectEl = document.getElementById("modalCorrect");
+        const modalIncorrectEl = document.getElementById("modalIncorrect");
+        const modalHistoryEl = document.getElementById("modalHistory");
+
+        function setMode(mode) {
+            currentMode = mode;
+            document.getElementById("btnTelex").className = mode === 'telex' ? 'mode-btn active' : 'mode-btn';
+            document.getElementById("btnVni").className = mode === 'vni' ? 'mode-btn active' : 'mode-btn';
+            resetGame();
+        }
+
+        function resetGame() {
+            clearInterval(timerInterval);
+            timeLeft = 180;
+            isTimerStarted = false;
+            correctWords = 0;
+            incorrectWords = 0;
+            historyLog = [];
+            correctCountEl.textContent = "0";
+            incorrectCountEl.textContent = "0";
+            timerEl.textContent = "03:00";
+            userInputEl.disabled = false;
+            checkBtnEl.disabled = false;
+            resultModalEl.style.display = "none";
+            userInputEl.style.backgroundColor = "";
+            
+            currentWordIndex = 0;
+            shuffle(wordList);
+            nextWord();
+        }
+
+        function startTimer() {
+            if (isTimerStarted) return;
+            isTimerStarted = true;
+            timerInterval = setInterval(() => {
+                if (timeLeft > 0) {
+                    timeLeft--;
+                    let minutes = Math.floor(timeLeft / 60);
+                    let seconds = timeLeft % 60;
+                    timerEl.textContent = `${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+                } else {
+                    clearInterval(timerInterval);
+                    userInputEl.disabled = true;
+                    checkBtnEl.disabled = true;
+                    
+                    modalCorrectEl.textContent = correctWords;
+                    modalIncorrectEl.textContent = incorrectWords;
+                    
+                    let historyHtml = "";
+                    if (historyLog.length === 0) {
+                        historyHtml = "<div style='text-align: center; color: #636e72; padding: 20px;'>Chưa có từ nào được gõ.</div>";
+                    } else {
+                        historyLog.forEach(item => {
+                            let icon = item.isCorrect ? "✅" : "❌";
+                            let color = item.isCorrect ? "#00b894" : "#d63031";
+                            historyHtml += `
+                                <div class="history-item">
+                                    <span>${icon} Từ mẫu: <b>${item.target}</b></span>
+                                    <span style="color: ${color};">Bạn gõ: "${item.typed || '(trống)'}"</span>
+                                </div>
+                            `;
+                        });
+                    }
+                    modalHistoryEl.innerHTML = historyHtml;
+                    resultModalEl.style.display = "flex";
+                }
+            }, 1000);
+        }
+
+        function checkTimerStart() {
+            if (!isTimerStarted && userInputEl.value.length > 0) {
+                startTimer();
+            }
+        }
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function convertTelex(str) {
+            str = str.toLowerCase();
+            str = str.replace(/aa/g, 'â').replace(/aw/g, 'ă').replace(/ee/g, 'ê')
+                     .replace(/oo/g, 'ô').replace(/ow/g, 'ơ').replace(/uw/g, 'ư')
+                     .replace(/dd/g, 'đ');
+
+            const map = {
+                'âs': 'ấ', 'âf': 'ầ', 'âr': 'ẩ', 'âx': 'ẫ', 'âj': 'ậ',
+                'ãs': 'ắ', 'ăf': 'ằ', 'ăr': 'ẳ', 'ăx': 'ẵ', 'ăj': 'ặ',
+                'ês': 'ế', 'êf': 'ề', 'êr': 'ể', 'êx': 'ễ', 'êj': 'ệ',
+                'ôs': 'ố', 'ôf': 'ồ', 'ôr': 'ổ', 'ôx': 'ỗ', 'ôj': 'ộ',
+                'ơs': 'ớ', 'ơf': 'ờ', 'ơr': 'ở', 'ơx': 'ỡ', 'ơj': 'ợ',
+                'ưs': 'ứ', 'ưf': 'ừ', 'ưr': 'ử', 'ưx': 'ữ', 'ưj': 'ự',
+                'as': 'á', 'af': 'à', 'ar': 'ả', 'ax': 'ã', 'aj': 'ạ',
+                'es': 'é', 'ef': 'è', 'er': 'ẻ', 'ex': 'ẽ', 'ej': 'ẹ',
+                'os': 'ó', 'of': 'ò', 'or': 'ỏ', 'ox': 'õ', 'oj': 'ọ',
+                'us': 'ú', 'uf': 'ù', 'ur': 'ủ', 'ux': 'ũ', 'uj': 'ụ',
+                'is': 'í', 'if': 'ì', 'ir': 'ỉ', 'ix': 'ĩ', 'ij': 'ị',
+                'ys': 'ý', 'yf': 'ỳ', 'yr': 'ỷ', 'yx': 'ỹ', 'yj': 'ỵ'
+            };
+            for (let k in map) {
+                str = str.replace(new RegExp(k, 'g'), map[k]);
+            }
+            return str.replace(/\s+/g, ' ').trim();
+        }
+
+        function convertVni(str) {
+            str = str.toLowerCase();
+            str = str.replace(/a6/g, 'â').replace(/a8/g, 'ă').replace(/e6/g, 'ê')
+                     .replace(/o6/g, 'ô').replace(/o7/g, 'ơ').replace(/u7/g, 'ư')
+                     .replace(/d9/g, 'đ');
+
+            const map = {
+                'â1': 'ấ', 'â2': 'ầ', 'â3': 'ẩ', 'â4': 'ẫ', 'â5': 'ậ',
+                'ă1': 'ắ', 'ă2': 'ằ', 'ă3': 'ẳ', 'ă4': 'ẵ', 'ă5': 'ặ',
+                'ê1': 'ế', 'ê2': 'ề', 'ê3': 'ể', 'ê4': 'ễ', 'ê5': 'ệ',
+                'ô1': 'ố', 'ô2': 'ồ', 'ô3': 'ổ', 'ô4': 'ỗ', 'ô5': 'ộ',
+                'ơ1': 'ớ', 'ơ2': 'ờ', 'ơ3': 'ở', 'ơ4': 'ỡ', 'ơ5': 'ợ',
+                'ư1': 'ứ', 'ư2': 'ừ', 'ư3': 'ử', 'ư4': 'ữ', 'ư5': 'ự',
+                'a1': 'á', 'a2': 'à', 'a3': 'ả', 'a4': 'ã', 'a5': 'ạ',
+                'e1': 'é', 'e2': 'è', 'e3': 'ẻ', 'e4': 'ẽ', 'e5': 'ẹ',
+                'o1': 'ó', 'o2': 'ò', 'o3': 'ỏ', 'o4': 'õ', 'o5': 'ọ',
+                'u1': 'ú', 'u2': 'ù', 'u3': 'ủ', 'u4': 'ũ', 'u5': 'ụ',
+                'i1': 'í', 'i2': 'ì', 'i3': 'ỉ', 'i4': 'ĩ', 'i5': 'ị',
+                'y1': 'ý', 'y2': 'ỳ', 'y3': 'ỷ', 'y4': 'ỹ', 'y5': 'ỵ'
+            };
+            for (let k in map) {
+                str = str.replace(new RegExp(k, 'g'), map[k]);
+            }
+            return str.replace(/\s+/g, ' ').trim();
+        }
+
+        function convertToUnicode(str) {
+            return currentMode === 'telex' ? convertTelex(str) : convertVni(str);
+        }
+
+        function nextWord() {
+            currentWordIndex++;
+            if (currentWordIndex >= wordList.length) {
+                shuffle(wordList);
+                currentWordIndex = 0;
+            }
+            targetWordEl.textContent = wordList[currentWordIndex];
+            userInputEl.value = "";
+            userInputEl.style.backgroundColor = ""; // Reset màu nền về mặc định khi sang từ mới
+            feedbackEl.textContent = "Hãy gõ từ ở trên và bấm Kiểm tra nhé!";
+            feedbackEl.style.color = "#636e72";
+            userInputEl.focus();
+        }
+
+        function checkAnswer() {
+            if (timeLeft <= 0) return;
+
+            const userRaw = userInputEl.value.trim();
+            const targetWord = targetWordEl.textContent.toLowerCase().trim();
+
+            if (userRaw === "") {
+                feedbackEl.textContent = "⚠️ Em chưa nhập phím nào kìa!";
+                feedbackEl.style.color = "#d63031";
+                userInputEl.style.backgroundColor = "#f8d7da"; // Báo đỏ nhẹ nếu để trống
+                return;
+            }
+
+            startTimer();
+
+            const convertedUserWord = convertToUnicode(userRaw);
+            let isCorrect = (convertedUserWord === targetWord);
+
+            historyLog.push({
+                target: targetWord,
+                typed: userRaw,
+                isCorrect: isCorrect
+            });
+
+            if (isCorrect) {
+                correctWords++;
+                correctCountEl.textContent = correctWords;
+                feedbackEl.textContent = "🎉 Chính xác!";
+                feedbackEl.style.color = "#00b894";
+                userInputEl.style.backgroundColor = "#d4edda"; // Màu xanh nhạt (Đúng)
+            } else {
+                incorrectWords++;
+                incorrectCountEl.textContent = incorrectWords;
+                feedbackEl.textContent = "❌ Chưa chính xác, chuyển từ tiếp theo!";
+                feedbackEl.style.color = "#d63031";
+                userInputEl.style.backgroundColor = "#f8d7da"; // Màu đỏ nhạt (Sai)
+            }
+
+            setTimeout(nextWord, 400);
+        }
+
+        userInputEl.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkAnswer();
+            }
+        });
+
+        shuffle(wordList);
+        nextWord();
+    </script>
+
+</body>
+</html>
